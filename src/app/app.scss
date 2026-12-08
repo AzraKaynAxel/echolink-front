@@ -1,0 +1,10 @@
+:host {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  background-color: #F9F1F1;
+}
+
+main {
+  flex: 1; /* Allows the footer to be pushed to the bottom; the main content will take up the remaining available space */
+}
