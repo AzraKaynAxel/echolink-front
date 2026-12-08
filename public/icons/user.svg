@@ -1,7 +1,7 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="65px" height="65px" viewBox="0 0 24 24" stroke-width="1.8">
-<g fill="none" stroke="currentColor">
+<svg xmlns="http://www.w3.org/2000/svg" width="65px" height="65px" viewBox="0 0 24 24" stroke-width="1.8" fill="none" stroke="currentColor">
   <circle cx="12" cy="12" r="10"/>
-  <circle cx="12" cy="12" r="4"/>
-  <path d="M 6 20 Q12 13 18 20 "/>
-</g>
+  <g fill="currentColor">
+    <circle cx="12" cy="10" r="3"/>
+    <path d="M 6 20 Q12 12 18 20 A10 10 0 0 1 6 20 Z"/>
+  </g>
 </svg>
