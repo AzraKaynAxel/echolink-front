@@ -1,0 +1,32 @@
+@import url('https://fonts.googleapis.com/css2?family=Marcellus&display=swap');
+
+// Font stack: Marcellus, which is not included in the default options
+$font-echolink: 'Marcellus', serif;
+
+.header {
+  display: flex;
+  background-color: #b1d5d3;
+  height: 125px;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.app-name {
+  color: white;
+  font-size: 60px;
+  font-family: $font-echolink;
+}
+
+.app-logo img {
+  width: 100px;
+  height: 100px;
+  margin-left: 60px;
+}
+
+.icone-compte {
+  display: flex;
+  align-items: center;
+  width: 100px;
+  height: 100px;
+  margin-right: 60px;
+}
