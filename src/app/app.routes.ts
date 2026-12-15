@@ -6,8 +6,11 @@ import { Contact } from './feature/contact/contact';
 import { LoginComponent } from './feature/auth/login/login';
 import { RegisterComponent } from './feature/auth/register/register';
 import { ProfileComponent } from './feature/profile/profile';
+import { authGuard } from './core/guards/auth-guard';
+import { guestGuard } from './core/guards/guest-guard';
 
 export const routes: Routes = [
+
   /*{
     path: 'test/accueil',
     component : HomeTest
@@ -15,17 +18,21 @@ export const routes: Routes = [
 
   {
     path: 'register',
-    component: RegisterComponent
+    component: RegisterComponent,
+    canActivate: [guestGuard]
   },
 
   {
     path: 'login',
-    component: LoginComponent
+    component: LoginComponent,
+    canActivate: [guestGuard]
+
   },
 
   {
     path: 'profile',
-    component: ProfileComponent
+    component: ProfileComponent,
+    canActivate: [authGuard]
   },
 
   {

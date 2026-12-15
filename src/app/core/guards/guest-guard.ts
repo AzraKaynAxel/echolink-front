@@ -1,0 +1,29 @@
+import { CanActivateFn, Router } from '@angular/router';
+import { inject } from '@angular/core';
+import { AuthService } from '../services/auth';
+
+/**
+ * Angular's Guard feature for permissions.
+ * It is designed to block certain routes for a logged-in user.
+ *
+ * @param {ActivatedRouteSnapshot} route
+ * @param {RouterStateSnapshot} state
+ * @returns {UrlTree | boolean}
+ */
+export const guestGuard: CanActivateFn = (route, state) => {
+
+  const authService = inject(AuthService);
+  const router = inject(Router);
+
+  /**
+   * Angular recommendation: use `createUrlTree`.
+   * When it's a redirect, don't use `navigate`.
+   * Responsibilities are clearly assigned.
+   *
+   */
+  if (authService.isAuthenticated()) {
+    return router.createUrlTree(['/']);
+  }
+
+  return true;
+};
