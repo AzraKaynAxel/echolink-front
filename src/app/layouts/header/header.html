@@ -6,6 +6,28 @@
   <div id="app-name" class="app-name">ECHOLINK</div>
 
   <div id="icone-compte" class="icone-compte">
-    <img src="/icons/user.svg" alt="Connexion à un compte">
+    @if (isAuthenticated()) {
+      <details>
+       <summary>
+         <img src="/icons/user.svg" alt="Connexion à un compte">
+       </summary>
+
+        <div id="account-menu" class="account-menu">
+          <div id="account-profile">
+            <a [routerLink]="profileRoute">Profile</a>
+          </div>
+
+          <div id="account-logout" class="account-logout">
+            <button type="button" (click)="onLogout()">
+              Se déconnecter
+            </button>
+          </div>
+        </div>
+      </details>
+    } @else {
+      <a [routerLink]="loginRoute">
+        <img src="/icons/user.svg" alt="Connexion à un compte">
+      </a>
+    }
   </div>
 </div>
