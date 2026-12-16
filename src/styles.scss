@@ -1,1 +1,28 @@
-/* You can add global styles to this file, and also import other style files */
+@import url('https://googleapis.com');
+
+:root {
+
+  // Applies to the outside of the form
+  --color-form: #85c1c5;
+  --border-out-form: 1px solid #8d8e93;
+  --box-shadow-out-form: 0 3px 10px grey;
+
+  // Applies on the form name
+  --border-legend-form: 1px solid rgba(183, 184, 184, 0.91);
+  --box-shadow-legende: 0 2px 5px grey;
+  --margin-between-legende-label: 35px;
+
+  // The form as a whole
+  --border-radius-form: 6px;
+
+  // The font to use for the website
+  --font-primary: 'Roboto', sans-serif;
+
+  // color button
+  --color-button-primary: #d0e3bd;
+  --color-button-secondary: #6895bb;
+
+  // color error
+  --color-error: #b30a0a;
+  --background-color-error: rgba(244, 148, 148, 0.25);
+}
