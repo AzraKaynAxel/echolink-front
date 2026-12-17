@@ -1,0 +1,150 @@
+<form [formGroup]="form" (ngSubmit)="sendForm()">
+  <fieldset>
+    <legend>
+      <span id="name-form" class="name-form">Création</span>
+    </legend>
+
+    <div id="fields" class="fields">
+      <div id="fields-required" class="fields-required">
+        <div id="fields-email" class="fields-email">
+          <label for="email">Email: *</label>
+          <input type="email"
+                 id="email"
+                 placeholder="exemple@gmail.om"
+                 formControlName="email"
+                 (input)="clearErrorMessage()">
+          @if (email?.invalid && email?.touched) {
+            <span class="error-fields">Email invalide</span>
+          }
+        </div>
+
+        <div id="fields-password" class="fields-password">
+          <label for="password">Mot de passe: *</label>
+
+          <div class="password-input">
+            <input [type]="passwordVisible() ? 'text' : 'password'"
+                   id="password"
+                   placeholder="*********************************"
+                   formControlName="password"
+                   (input)="clearErrorMessage()">
+
+            <button type="button"
+                    class="password-toggle"
+                    (click)="togglePasswordVisibility()"
+                    [attr.aria-label]="passwordVisible() ? 'Masquer le mot de passe' : 'Afficher le mot de passe'">
+              <img [src]="passwordVisible() ? '/icons/eyeClose.svg' : '/icons/eyeOpen.svg'"
+                   alt="">
+            </button>
+          </div>
+
+          @if (password?.invalid && password?.touched) {
+            <div>
+              <span class="error-fields"
+                    title="12 caractères minimum, une majuscule, une minuscule, un chiffre et un caractère spécial parmi @$!%*?&">
+                Mot de passe invalide
+              </span>
+            </div>
+          }
+        </div>
+
+        <div id="fields-confirm-password" class="fields-confirm-password">
+          <label for="confirmPassword">Confirmer le mot de passe: *</label>
+
+          <div class="password-input">
+            <input [type]="confirmPasswordVisible() ? 'text' : 'password'"
+                   id="confirmPassword"
+                   placeholder="*********************************"
+                   formControlName="confirmPassword"
+                   (input)="clearErrorMessage()">
+
+            <button type="button"
+                    class="password-toggle"
+                    (click)="toggleConfirmPasswordVisibility()"
+                    [attr.aria-label]="confirmPasswordVisible() ? 'Masquer la confirmation du mot de passe' : 'Afficher la confirmation du mot de passe'">
+              <img [src]="confirmPasswordVisible() ? '/icons/eyeClose.svg' : '/icons/eyeOpen.svg'"
+                   alt="">
+            </button>
+          </div>
+
+          @if (confirmPassword?.invalid && confirmPassword?.touched) {
+            <span class="error-fields"
+                  title="12 caractères minimum, une majuscule, une minuscule, un chiffre et un caractère spécial parmi @$!%*?&">
+              Mot de passe invalide
+            </span>
+          } @else if (confirmPassword?.value !== password?.value && confirmPassword?.touched) {
+            <span class="error-fields">
+              Les deux mots de passe doivent être identiques
+            </span>
+          }
+        </div>
+
+        <div id="fields-postal-code" class="fields-postal-code">
+          <label for="postalCode">Code postal: *</label>
+          <input type="text"
+                 id="postalCode"
+                 placeholder="13100"
+                 formControlName="postalCode"
+                 (input)="clearErrorMessage()">
+          @if (postalCode?.invalid && postalCode?.touched){
+            <span class="error-fields">Le code postal est requis</span>
+          }
+        </div>
+      </div>
+
+      <div id="fields-not-required" class="fields-not-required">
+        <div id="fields-pseudo" class="fields-pseudo">
+          <label for="pseudo">Pseudo:</label>
+          <input type="text"
+                 id="pseudo"
+                 placeholder="7moi@azra"
+                 formControlName="pseudo"
+                 (input)="clearErrorMessage()">
+          @if (pseudo?.invalid && pseudo?.touched) {
+            <span class="erreur">Veuillez rentrer un pseudo valide</span>
+          }
+        </div>
+
+        <div id="fields-last-name" class="fields-last-name">
+          <label for="lastName">Nom:</label>
+          <input type="text"
+                 id="lastName"
+                 placeholder="Hayalian"
+                 formControlName="lastName"
+                 (input)="clearErrorMessage()">
+          @if (lastname?.invalid && lastname?.touched) {
+            <span class="erreur">Veuillez rentrer un nom valide</span>
+          }
+        </div>
+
+        <div id="fields-first-name" class="fields-first-name">
+          <label for="firstName">Prénom:</label>
+          <input type="text"
+                 id="firstName"
+                 placeholder="Axel"
+                 formControlName="firstName"
+                 (input)="clearErrorMessage()">
+          @if (firstname?.invalid && firstname?.touched) {
+            <span class="erreur">Veuillez rentrer un prénom valide</span>
+          }
+        </div>
+      </div>
+    </div>
+
+    <div id="is-required" class="is-required">
+      <span>*champs obligatoires</span>
+    </div>
+
+    <!-- [disabled] is Property binding allows you to dynamically link a property of an HTML element, component, or directive to data from the TypeScript component -->
+    <button type="submit" id="create-account" class="create-account" [disabled]="form.invalid && submitted()">
+      Créer mon compte
+    </button>
+  </fieldset>
+
+  @if (errorMessage()) {
+    <span class="error-form">{{ errorMessage() }}</span>
+  }
+</form>
+
+<button id="contact-support" class="contact-support">
+  <span class="font-style">Demander de l'aide</span>
+</button>

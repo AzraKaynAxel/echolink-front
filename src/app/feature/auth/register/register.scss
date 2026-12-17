@@ -1,0 +1,172 @@
+form {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin: 200px 0;
+}
+
+fieldset {
+  display: flex;
+  flex-direction: column;
+  background-color: var(--color-form);
+  border: var(--border-out-form);
+  box-shadow: var(--box-shadow-out-form);
+  width: 30%;
+  min-height: 20vh;
+  height: auto;
+  border-radius: var(--border-radius-form);
+}
+
+.name-form {
+  font-size: 26px;
+  font-family: var(--font-primary), serif;
+  font-weight: 200;
+}
+
+legend {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 25%;
+  height: 10%;
+  background-color: white;
+  border: var(--border-legend-form);
+  box-shadow: var(--box-shadow-legende);
+  border-radius: var(--border-radius-form);
+  margin-bottom: var(--margin-between-legende-label);
+}
+
+.fields {
+  display: flex;
+  flex-direction: row;
+  gap: 20px;
+}
+
+.fields-required,
+.fields-not-required {
+  margin: 0 3%;
+  width: 100%;
+}
+
+.fields-required label,
+.fields-not-required label {
+  margin-left: 5px;
+}
+
+.fields-email,
+.fields-password,
+.fields-confirm-password,
+.fields-postal-code,
+.fields-pseudo,
+.fields-last-name,
+.fields-first-name {
+  display: flex;
+  flex-direction: column;
+  margin: 0 0 15px 0;
+  font-family: var(--font-primary), serif;
+}
+
+.fields input {
+  font-size: 15px;
+  font-family: var(--font-primary), serif;
+  margin-top: 7px;
+  height: 35px;
+  border: var(--border-legend-form);
+  border-radius: var(--border-radius-form);
+  padding: 0 17px;
+}
+
+.create-account {
+  margin: 3% 30%;
+  padding: 18px;
+  border-radius: 8px;
+  background-color: var(--color-button-primary);
+  border: var(--border-legend-form);
+  box-shadow: var(--box-shadow-legende);
+
+  font-family: var(--font-primary), serif;
+  font-size: 20px;
+
+  // Changes the style when the button is active and when the mouse hovers over it
+  &:not(:disabled):hover {
+    background-color: rgba(56, 120, 44, 0.33);
+  }
+
+  // Changes the style when the button is disabled
+  &:disabled {
+    background-color: rgba(127, 129, 127, 0.49);
+    cursor: not-allowed;
+  }
+}
+
+.error-fields,
+.error-form {
+  color: #b30a0a;
+  background-color: rgba(244, 148, 148, 0.25);
+  padding: 5px;
+  border-radius: var(--border-radius-form);
+}
+
+.error-fields::before,
+.error-form::before {
+  content: "\24D8";
+  margin-right: 0.5rem;
+}
+
+.error-fields {
+  margin: 5px 0 5px 6px;
+  margin-right: auto;
+}
+
+.error-form {
+  margin-top: 15px;
+}
+
+.contact-support {
+  position: absolute;
+  bottom: 12vh;
+  right: 5vw;
+  background-color: var(--color-button-secondary);
+  border: none;
+  border-radius: var(--border-radius-form);
+  padding: 10px;
+}
+
+.contact-support span {
+  font-family: var(--font-primary), serif;
+  font-size: 18px;
+}
+
+.password-input {
+  position: relative;
+  display: flex;
+  align-items: center;
+  margin-top: 7px;
+}
+
+.fields .password-input input {
+  width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
+  margin-top: 0;
+  padding-right: 40px;
+}
+
+.password-toggle {
+  position: absolute;
+  right: 10px;
+  top: 50%;
+  transform: translateY(-50%);
+  display: flex;
+  align-items: center;
+  background: none;
+  border: none;
+  padding: 0;
+  cursor: pointer;
+}
+
+.password-toggle img {
+  width: 20px;
+  height: 20px;
+  opacity: 0.75;
+}
