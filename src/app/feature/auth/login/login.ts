@@ -16,6 +16,9 @@ export class LoginComponent {
   /** Tracks whether the user has attempted to submit the form. */
   protected readonly submitted = signal<boolean>(false);
 
+  /** Controls password visibility. */
+  protected readonly passwordVisible = signal<boolean>(false);
+
   constructor(
     private authService: AuthService,
     private router: Router,
@@ -65,6 +68,10 @@ export class LoginComponent {
   /** Getters for password simplify access to fields */
   get password() {
     return this.form.get('password');
+  }
+
+  togglePasswordVisibility(): void {
+    this.passwordVisible.update(value => !value);
   }
 
   /** Removes the message displayed when the form is submitted */

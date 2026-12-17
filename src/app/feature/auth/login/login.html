@@ -19,11 +19,22 @@
 
       <div  id="fields-password" class="fields-password" >
         <label for="password">Mot de passe:</label>
-        <input type="password"
-               id="password"
-               placeholder="*********************************"
-               formControlName="password"
-               (input)="clearErrorMessage()">
+
+        <div class="password-input">
+          <input type="password"
+                 id="password"
+                 placeholder="*********************************"
+                 formControlName="password"
+                 (input)="clearErrorMessage()">
+          <button type="button"
+                  class="password-toggle"
+                  (click)="togglePasswordVisibility()"
+                  [attr.aria-label]="passwordVisible() ? 'Masquer le mot de passe' : 'Afficher le mot de passe'">
+            <img [src]="passwordVisible() ? '/icons/eyeOpen.svg' : '/icons/eyeClose.svg'"
+                 alt="">
+          </button>
+        </div>
+
         @if (password?.invalid && password?.touched) {
           <span class="error-fields">Le mot de passe est requis</span>
         }
