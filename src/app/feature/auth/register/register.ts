@@ -162,4 +162,8 @@ export class RegisterComponent {
   clearErrorMessage(): void {
     this.errorMessage.set('');
   }
+
+  askToHelp() {
+    this.router.navigate(['/contact']);
+  }
 }
