@@ -13,6 +13,9 @@ export class LoginComponent {
 
   protected errorMessage = signal<string>('');
 
+  /** Tracks whether the user has attempted to submit the form. */
+  protected readonly submitted = signal<boolean>(false);
+
   constructor(
     private authService: AuthService,
     private router: Router,
@@ -39,6 +42,7 @@ export class LoginComponent {
    * or retrieves a valid connection and returns to the home page
    */
   sendForm(): void {
+    this.submitted.set(true)
     if (this.form.valid) {
       this.authService.login(this.form.getRawValue()).subscribe({
         next: (value) => {
@@ -53,12 +57,12 @@ export class LoginComponent {
     }
   }
 
-  /** Getters simplify access to fields */
+  /** Getters for email simplify access to fields */
   get email() {
     return this.form.get('email');
   }
 
-  /** Getters simplify access to fields */
+  /** Getters for password simplify access to fields */
   get password() {
     return this.form.get('password');
   }
