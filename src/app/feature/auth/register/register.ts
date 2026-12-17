@@ -31,9 +31,6 @@ export class RegisterComponent {
 
   protected errorMessage = signal<string>('');
 
-  /** Tracks whether the user has attempted to submit the form. */
-  protected readonly submitted = signal<boolean>(false);
-
   /** Controls password visibility. */
   protected readonly passwordVisible = signal<boolean>(false);
 
@@ -99,7 +96,6 @@ export class RegisterComponent {
   });
 
   sendForm(): void {
-    this.submitted.set(true);
     if (this.form.valid) {
       this.authService.register(this.form.getRawValue()).subscribe({
         next: () => {

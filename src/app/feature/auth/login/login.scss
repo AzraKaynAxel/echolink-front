@@ -76,8 +76,9 @@ legend {
   margin: 3% 35%;
   padding: 18px;
   border-radius: 8px;
-  border: none;
   background-color: var(--color-button-primary);
+  border: var(--border-legend-form);
+  box-shadow: var(--box-shadow-legende);
 
   font-family: var(--font-primary), serif;
   font-size: 18px;
