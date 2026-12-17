@@ -107,6 +107,7 @@ export class RegisterComponent {
         },
         error: response => {
           console.log(response.error.message);
+          this.errorMessage.set(response.error.message);
         }
       });
     } else {
