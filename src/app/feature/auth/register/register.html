@@ -32,7 +32,7 @@
                     class="password-toggle"
                     (click)="togglePasswordVisibility()"
                     [attr.aria-label]="passwordVisible() ? 'Masquer le mot de passe' : 'Afficher le mot de passe'">
-              <img [src]="passwordVisible() ? '/icons/eyeClose.svg' : '/icons/eyeOpen.svg'"
+              <img [src]="passwordVisible() ? '/icons/eyeOpen.svg' : '/icons/eyeClose.svg'"
                    alt="">
             </button>
           </div>
@@ -61,7 +61,7 @@
                     class="password-toggle"
                     (click)="toggleConfirmPasswordVisibility()"
                     [attr.aria-label]="confirmPasswordVisible() ? 'Masquer la confirmation du mot de passe' : 'Afficher la confirmation du mot de passe'">
-              <img [src]="confirmPasswordVisible() ? '/icons/eyeClose.svg' : '/icons/eyeOpen.svg'"
+              <img [src]="confirmPasswordVisible() ? '/icons/eyeOpen.svg' : '/icons/eyeClose.svg'"
                    alt="">
             </button>
           </div>
