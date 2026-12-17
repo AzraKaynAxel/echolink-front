@@ -46,7 +46,7 @@
     </div>
 
     <!-- [disabled] is Property binding allows you to dynamically link a property of an HTML element, component, or directive to data from the TypeScript component -->
-    <button type="submit" class="button-login" [disabled]="form.invalid && submitted()">
+    <button type="submit" class="button-login" [disabled]="form.invalid || !form.dirty">
       Se connecter
     </button>
   </fieldset>

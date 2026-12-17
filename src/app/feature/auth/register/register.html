@@ -135,7 +135,7 @@
     </div>
 
     <!-- [disabled] is Property binding allows you to dynamically link a property of an HTML element, component, or directive to data from the TypeScript component -->
-    <button type="submit" id="create-account" class="create-account" [disabled]="form.invalid && submitted()">
+    <button type="submit" id="create-account" class="create-account" [disabled]="form.invalid || !form.dirty">
       Créer mon compte
     </button>
   </fieldset>

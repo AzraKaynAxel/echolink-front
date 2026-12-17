@@ -13,9 +13,6 @@ export class LoginComponent {
 
   protected errorMessage = signal<string>('');
 
-  /** Tracks whether the user has attempted to submit the form. */
-  protected readonly submitted = signal<boolean>(false);
-
   /** Controls password visibility. */
   protected readonly passwordVisible = signal<boolean>(false);
 
@@ -45,7 +42,6 @@ export class LoginComponent {
    * or retrieves a valid connection and returns to the home page
    */
   sendForm(): void {
-    this.submitted.set(true)
     if (this.form.valid) {
       this.authService.login(this.form.getRawValue()).subscribe({
         next: (value) => {
