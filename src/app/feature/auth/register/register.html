@@ -71,7 +71,7 @@
                   title="12 caractères minimum, une majuscule, une minuscule, un chiffre et un caractère spécial parmi @$!%*?&">
               Mot de passe invalide
             </span>
-          } @else if (confirmPassword?.value !== password?.value && confirmPassword?.touched) {
+          } @else if (form.hasError('passwordMismatch') && confirmPassword?.touched) {
             <span class="error-fields">
               Les deux mots de passe doivent être identiques
             </span>

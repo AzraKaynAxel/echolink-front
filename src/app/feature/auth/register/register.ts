@@ -10,7 +10,7 @@ import {
 import { AuthService } from '../../../core/services/auth';
 import { Router } from '@angular/router';
 
-export function noWitheSpaceValidator(control: AbstractControl<any>): ValidationErrors | null{
+export function noWitheSpaceValidator(control: AbstractControl<any>): ValidationErrors | null {
   const valueChecked = control.value || '';
 
   if (valueChecked.length === 0) {
@@ -18,6 +18,21 @@ export function noWitheSpaceValidator(control: AbstractControl<any>): Validation
   }
 
   return valueChecked.trim().length === 0 ? { withespace: true } : null;
+}
+
+/**
+ * Checks whether the password and its confirmation are identical.
+ *
+ * passwordMismatch, a name defined by the developer, is then used by the HTML
+ *
+ * @param control - FormGroup containing both password fields.
+ * @returns A validation error if the passwords do not match, otherwise null.
+ */
+export function passwordMatchValidator(control: AbstractControl): ValidationErrors | null {
+  const password = control.get('password')?.value;
+  const confirmPassword = control.get('confirmPassword')?.value;
+
+  return password === confirmPassword ? null : { passwordMismatch: true };
 }
 
 
@@ -28,7 +43,6 @@ export function noWitheSpaceValidator(control: AbstractControl<any>): Validation
   styleUrl: './register.scss',
 })
 export class RegisterComponent {
-
   protected errorMessage = signal<string>('');
 
   /** Controls password visibility. */
@@ -52,48 +66,53 @@ export class RegisterComponent {
    */
   private regexPassword: string = '^(?=.*[a-z])(?=.*[A-Z])(?=.*\\d)[A-Za-z\\d@$!%*?&]{12,}$';
 
+  private regexPostalCode: string = '^(?:0[1-9]|[1-8]\\d|9[0-8])\\d{3}$';
+
   /** Defining the form, including its controls and validators */
-  form = new FormGroup({
-    email: new FormControl('', {
-      nonNullable: true,
-      validators: [
-        Validators.required,
-        Validators.email
-      ],
-    }),
-    password: new FormControl('', {
-      nonNullable: true,
-      validators: [
-        Validators.required,
-        Validators.minLength(12),
-        Validators.pattern(this.regexPassword),
-      ],
-    }),
-    confirmPassword: new FormControl('', {
-      nonNullable: true,
-      validators: [
-        Validators.required,
-        Validators.minLength(12),
-        Validators.pattern(this.regexPassword)
-      ],
-    }),
-    postalCode: new FormControl('', {
-      nonNullable: true,
-      validators: [
-        Validators.required,
-        noWitheSpaceValidator
-      ]
-    }),
-    firstName: new FormControl('', {
-      validators: [noWitheSpaceValidator]
-    }),
-    lastName: new FormControl('', {
-      validators: [noWitheSpaceValidator]
-    }),
-    pseudo: new FormControl ('', {
-      validators: [noWitheSpaceValidator]
-    }),
-  });
+  form = new FormGroup(
+    {
+      email: new FormControl('', {
+        nonNullable: true,
+        validators: [Validators.required, Validators.email],
+      }),
+      password: new FormControl('', {
+        nonNullable: true,
+        validators: [
+          Validators.required,
+          Validators.minLength(12),
+          Validators.pattern(this.regexPassword),
+        ],
+      }),
+      confirmPassword: new FormControl('', {
+        nonNullable: true,
+        validators: [
+          Validators.required,
+          Validators.minLength(12),
+          Validators.pattern(this.regexPassword),
+        ],
+      }),
+      postalCode: new FormControl('', {
+        nonNullable: true,
+        validators: [
+          Validators.required,
+          Validators.pattern(this.regexPostalCode),
+          noWitheSpaceValidator
+        ],
+      }),
+      firstName: new FormControl('', {
+        validators: [noWitheSpaceValidator],
+      }),
+      lastName: new FormControl('', {
+        validators: [noWitheSpaceValidator],
+      }),
+      pseudo: new FormControl('', {
+        validators: [noWitheSpaceValidator],
+      }),
+    },
+    {
+      validators: [passwordMatchValidator],
+    },
+  );
 
   sendForm(): void {
     if (this.form.valid) {
@@ -101,10 +120,10 @@ export class RegisterComponent {
         next: () => {
           this.router.navigate(['/']);
         },
-        error: response => {
+        error: (response) => {
           console.log(response.error.message);
           this.errorMessage.set(response.error.message);
-        }
+        },
       });
     } else {
       this.errorMessage.set('Veuillez remplire les champs');
@@ -147,11 +166,11 @@ export class RegisterComponent {
   }
 
   togglePasswordVisibility(): void {
-    this.passwordVisible.update(value => !value);
+    this.passwordVisible.update((value) => !value);
   }
 
   toggleConfirmPasswordVisibility(): void {
-    this.confirmPasswordVisible.update(value => !value);
+    this.confirmPasswordVisible.update((value) => !value);
   }
 
   /** Removes the message displayed when the form is submitted */
