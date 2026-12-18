@@ -83,6 +83,9 @@ legend {
   font-family: var(--font-primary), serif;
   font-size: 18px;
 
+  font-family: var(--font-primary), serif;
+  font-size: 18px;
+
   // Changes the style when the button is active and when the mouse hovers over it
   &:not(:disabled):hover {
     background-color: rgba(56, 120, 44, 0.33);
