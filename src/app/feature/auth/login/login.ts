@@ -16,9 +16,6 @@ export class LoginComponent {
   /** Controls password visibility. */
   protected readonly passwordVisible = signal<boolean>(false);
 
-  /** Controls password visibility. */
-  protected readonly passwordVisible = signal<boolean>(false);
-
   constructor(
     private authService: AuthService,
     private router: Router,
