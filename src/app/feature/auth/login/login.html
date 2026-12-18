@@ -21,7 +21,7 @@
         <label for="password">Mot de passe:</label>
 
         <div class="password-input">
-          <input type="password"
+          <input [type]="passwordVisible() ? 'text' : 'password'"
                  id="password"
                  placeholder="*********************************"
                  formControlName="password"
